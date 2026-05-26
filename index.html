@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>生活记录本</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="lockScreen" class="lock-screen" aria-labelledby="lockTitle">
+        <div class="lock-panel">
+          <p class="eyebrow">PRIVATE JOURNAL</p>
+          <h1 id="lockTitle">生活记录本</h1>
+          <p id="lockHint" class="muted">第一次打开时，请先设置一个进入密码。</p>
+
+          <form id="passwordForm" class="password-form">
+            <label for="passwordInput">密码</label>
+            <input
+              id="passwordInput"
+              type="password"
+              minlength="4"
+              autocomplete="current-password"
+              placeholder="输入密码"
+              required
+            />
+            <button type="submit" class="primary-button">进入</button>
+          </form>
+
+          <p id="passwordMessage" class="form-message" role="status"></p>
+        </div>
+      </section>
+
+      <section id="journalApp" class="journal-app hidden" aria-label="生活记录">
+        <aside class="sidebar">
+          <div class="brand-row">
+            <div>
+              <p class="eyebrow">MY DAYS</p>
+              <h1>生活记录</h1>
+            </div>
+            <button id="lockButton" class="icon-button" type="button" title="锁定">锁</button>
+          </div>
+
+          <button id="newEntryButton" class="primary-button full-width" type="button">新建记录</button>
+
+          <div class="search-wrap">
+            <label for="searchInput">搜索</label>
+            <input id="searchInput" type="search" placeholder="搜索标题或正文" />
+          </div>
+
+          <div id="entryList" class="entry-list" aria-label="记录列表"></div>
+        </aside>
+
+        <section class="editor" aria-label="编辑记录">
+          <div class="editor-top">
+            <input id="entryTitle" class="title-input" type="text" placeholder="今天发生了什么？" />
+            <div class="editor-actions">
+              <label class="image-button" for="imageInput">插入图片</label>
+              <input id="imageInput" class="visually-hidden" type="file" accept="image/*" multiple />
+              <button id="syncButton" class="secondary-button" type="button">同步</button>
+              <button id="saveButton" class="primary-button" type="button">保存</button>
+              <button id="deleteButton" class="danger-button" type="button">删除</button>
+            </div>
+          </div>
+
+          <textarea
+            id="entryBody"
+            class="body-input"
+            placeholder="写一点文字，留住今天的温度。"
+          ></textarea>
+
+          <div id="imagePreview" class="image-preview" aria-label="已插入图片"></div>
+          <p id="saveStatus" class="save-status" role="status"></p>
+        </section>
+      </section>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
